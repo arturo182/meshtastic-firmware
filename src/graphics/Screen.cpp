@@ -475,6 +475,7 @@ void Screen::handleSetOn(bool on, FrameCallback einkScreensaver)
             SPI1.end();
 #if defined(ARCH_ESP32)
             pinMode(VTFT_LEDA, ANALOG);
+            analogWrite(VTFT_LEDA, 0);
             pinMode(VTFT_CTRL, ANALOG);
             pinMode(ST7789_RESET, ANALOG);
             pinMode(ST7789_RS, ANALOG);
