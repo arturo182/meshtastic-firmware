@@ -14,7 +14,8 @@ class KbMatrixBase : public Observable<const InputEvent *>, public concurrency::
   private:
     const char *_originName;
     bool firstTime = 1;
-    int shift = 0;
+    bool symOn = false;
+    int layer = 0;
     char key = 0;
     char prevkey = 0;
 };
