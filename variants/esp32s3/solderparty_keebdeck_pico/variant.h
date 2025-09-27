@@ -2,7 +2,10 @@
 #define HAS_WIRE 0
 
 // Display (TFT)
+#if HAS_TFT == 0
 #define USE_ST7789 // Actually a NV3007
+#endif
+
 #define ST7789_NSS -1
 #define ST7789_RS 37  // DC
 #define ST7789_SDA 36 // MOSI
@@ -18,15 +21,15 @@
 #define SPI_READ_FREQUENCY 10000000
 #define TFT_HEIGHT 142
 #define TFT_WIDTH 428
-//#define TFT_OFFSET_X 0
-//#define TFT_OFFSET_Y 0
-//#define TFT_OFFSET_ROTATION 0
-//#define SCREEN_ROTATE
-//#define SCREEN_TRANSITION_FRAMERATE 5
+#define TFT_OFFSET_X 0
+#define TFT_OFFSET_Y 0
+#define TFT_OFFSET_ROTATION 0
+#define SCREEN_ROTATE
+#define SCREEN_TRANSITION_FRAMERATE 5
 #define BRIGHTNESS_DEFAULT 200 // Medium Low Brightnes
 
 // SPI
-#define SPI_INTERFACES_COUNT 2
+//#define SPI_INTERFACES_COUNT 2
 #define PIN_SPI_MISO 4
 #define PIN_SPI_MOSI 2
 #define PIN_SPI_SCK 1
@@ -64,7 +67,9 @@
 // Keeb
 #define CANNED_MESSAGE_MODULE_ENABLE 1
 
+#ifndef INPUTDRIVER_MATRIX_TYPE
 #define INPUTBROKER_MATRIX_TYPE 2
+#endif
 
 #define KEYS_COLS { 11, 12, 13, 14, 15, 17, 16, 18, 33, 10, 7, 5 }
 #define KEYS_ROWS { 34, 6, 8, 9 }
